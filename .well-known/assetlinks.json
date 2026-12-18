@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.svfungames.capivarium",
+      "sha256_cert_fingerprints": [
+        "71:A5:AB:8E:ED:EE:24:D5:FF:7F:29:17:B0:E5:C5:13:EC:95:EB:9E:98:D5:84:E1:7D:0F:75:A5:D2:65:73:33"
+      ]
+    }
+  }
+]
