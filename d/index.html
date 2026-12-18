@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duelo no Capivarium</title>
+<meta name="description" content="Um amigo te chamou para um duelo ao vivo no Capivarium.">
+<meta property="og:title" content="Duelo ao vivo no Capivarium">
+<meta property="og:description" content="Toque para entrar na sala do seu amigo.">
+<meta property="og:image" content="https://sv-fun-games.github.io/icone.png">
+<meta name="theme-color" content="#f3d6b4">
+<link rel="icon" href="../icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700&display=swap">
+<style>
+  :root {
+    --ceu: #f3d6b4;
+    --agua: #8cc7bf;
+    --agua-funda: #5f9e98;
+    --cartao: #fff8ec;
+    --tinta: #5a3a22;
+    --tinta-suave: #7d5a40;
+    --laranja: #f5b335;
+    --laranja-borda: #c98a1c;
+    --creme: #f4e6cf;
+    --creme-borda: #d9c3a0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    padding: 32px 18px 40px;
+    background: linear-gradient(180deg, var(--ceu) 0%, #f1dcc0 32%, var(--agua) 62%, var(--agua-funda) 100%);
+    color: var(--tinta);
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  main {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .icone {
+    width: 116px;
+    height: 116px;
+    border-radius: 28px;
+    box-shadow: 0 6px 18px rgba(90, 58, 34, 0.22);
+  }
+  .cartao {
+    width: 100%;
+    background: var(--cartao);
+    border-radius: 26px;
+    padding: 26px 22px 22px;
+    box-shadow: 0 10px 30px rgba(60, 40, 20, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--tinta-suave); }
+  .botao {
+    display: block;
+    width: 100%;
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+    font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.15;
+    text-decoration: none;
+    color: var(--tinta);
+    background: var(--laranja);
+    border-bottom: 5px solid var(--laranja-borda);
+  }
+  .botao.secundario { background: var(--creme); border-bottom-color: var(--creme-borda); font-size: 19px; }
+  .botao:active { transform: translateY(2px); border-bottom-width: 3px; }
+  .botao:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  .nota { font-size: 14px; color: var(--tinta-suave); }
+  .rodape { font-size: 13px; color: #f6efe4; text-align: center; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .botao:active { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="icone" src="../icone.png" alt="Capivarium" width="116" height="116">
+  <section class="cartao">
+    <h1 id="titulo">Você foi desafiado!</h1>
+    <p id="texto">Um amigo abriu uma sala de duelo ao vivo no Capivarium. Vocês jogam o mesmo tabuleiro ao mesmo tempo, e vence quem terminar primeiro.</p>
+    <a id="abrir" class="botao" href="#" hidden>Abrir no Capivarium</a>
+    <a id="loja" class="botao secundario" href="https://play.google.com/store/apps/details?id=com.svfungames.capivarium">Baixar no Google Play</a>
+    <p id="nota" class="nota">A sala fecha 5 minutos depois de aberta. Acabou de instalar o jogo? Volte aqui e toque em Abrir no Capivarium.</p>
+  </section>
+  <p class="rodape">SV Fun Games</p>
+</main>
+<script>
+(function () {
+  var TEXTOS = {
+    pt: {
+      titulo: "Você foi desafiado!",
+      texto: "Um amigo abriu uma sala de duelo ao vivo no Capivarium. Vocês jogam o mesmo tabuleiro ao mesmo tempo, e vence quem terminar primeiro.",
+      abrir: "Abrir no Capivarium",
+      loja: "Baixar no Google Play",
+      nota: "A sala fecha 5 minutos depois de aberta. Acabou de instalar o jogo? Volte aqui e toque em Abrir no Capivarium.",
+      semSala: "Capivarium",
+      semSalaTexto: "Quebra-cabeça zen com capivaras: coloque uma capivara em cada linha, coluna e região, sem que duas se encostem.",
+      soAndroid: "Por enquanto, o Capivarium é só para Android. Abra este link num celular Android para entrar no duelo."
+    },
+    en: {
+      titulo: "You've been challenged!",
+      texto: "A friend opened a live duel room in Capivarium. You both play the same board at the same time, and the first to finish wins.",
+      abrir: "Open in Capivarium",
+      loja: "Get it on Google Play",
+      nota: "The room closes 5 minutes after it opens. Just installed the game? Come back here and tap Open in Capivarium.",
+      semSala: "Capivarium",
+      semSalaTexto: "A zen puzzle with capybaras: place one capybara in each row, column and region, with no two touching.",
+      soAndroid: "For now, Capivarium is Android only. Open this link on an Android phone to join the duel."
+    },
+    es: {
+      titulo: "¡Te retaron!",
+      texto: "Un amigo abrió una sala de duelo en vivo en Capivarium. Ambos juegan el mismo tablero al mismo tiempo, y gana quien termine primero.",
+      abrir: "Abrir en Capivarium",
+      loja: "Descargar en Google Play",
+      nota: "La sala se cierra 5 minutos después de abrirse. ¿Acabas de instalar el juego? Vuelve aquí y toca Abrir en Capivarium.",
+      semSala: "Capivarium",
+      semSalaTexto: "Un rompecabezas zen con capibaras: coloca una capibara en cada fila, columna y región, sin que dos se toquen.",
+      soAndroid: "Por ahora, Capivarium es solo para Android. Abre este enlace en un celular Android para entrar al duelo."
+    }
+  };
+  var PACOTE = "com.svfungames.capivarium";
+  var LOJA = "https://play.google.com/store/apps/details?id=" + PACOTE;
+  var lingua = (navigator.language || "pt").slice(0, 2).toLowerCase();
+  var t = TEXTOS[lingua] || (lingua === "pt" ? TEXTOS.pt : TEXTOS.en);
+  document.documentElement.lang = lingua === "pt" ? "pt-BR" : (TEXTOS[lingua] ? lingua : "en");
+
+  var m = /[?&]c=([0-9A-Za-z]{6})(?![0-9A-Za-z])/.exec(location.search);
+  var codigo = m ? m[1].toUpperCase() : "";
+  var android = /Android/i.test(navigator.userAgent);
+
+  var el = function (id) { return document.getElementById(id); };
+  el("loja").textContent = t.loja;
+  el("abrir").textContent = t.abrir;
+
+  if (!codigo) {
+    el("titulo").textContent = t.semSala;
+    el("texto").textContent = t.semSalaTexto;
+    el("nota").hidden = true;
+    return;
+  }
+  el("titulo").textContent = t.titulo;
+  el("texto").textContent = t.texto;
+  if (!android) {
+    el("nota").textContent = t.soAndroid;
+    return;
+  }
+  el("nota").textContent = t.nota;
+  el("abrir").href = "intent://d?c=" + codigo + "#Intent;scheme=capivarium;package=" + PACOTE +
+    ";S.browser_fallback_url=" + encodeURIComponent(LOJA) + ";end";
+  el("abrir").hidden = false;
+})();
+</script>
+</body>
+</html>
